@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Melt & Munch</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+color:white;
+background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+url("https://images.unsplash.com/photo-1578985545062-69928b1d9587");
+background-size:cover;
+background-attachment:fixed;
+}
+
+header{
+text-align:center;
+padding:30px;
+background:rgba(60,20,10,0.85);
+}
+
+header h1{
+font-family:'Playfair Display',serif;
+font-size:48px;
+background:linear-gradient(45deg,gold,white,#ffb6c1);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+text-shadow:0 0 15px gold;
+}
+
+nav{
+text-align:center;
+background:#3b1d0f;
+padding:15px;
+}
+
+nav a{
+color:white;
+margin:20px;
+text-decoration:none;
+font-weight:bold;
+}
+
+section{
+padding:60px 20px;
+text-align:center;
+}
+
+.product{
+display:inline-block;
+background:rgba(90,40,20,0.9);
+padding:20px;
+margin:20px;
+width:260px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(255,215,0,0.5);
+}
+
+.product img{ 
+width:100%; 
+height:180px; 
+object-fit:cover; 
+border-radius:10px; 
+}
+
+/* ===== PREMIUM PURCHASE BUTTON ===== */
+.product button{
+  position: relative;
+  background: linear-gradient(45deg, #ffd700, #ffec8b);
+  border: none;
+  padding: 10px 18px;
+  cursor: pointer;
+  border-radius: 8px;
+  font-weight: bold;
+  margin-top: 12px;
+  color: #3b1d0f;
+  overflow: hidden;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(255,215,0,0.6);
+}
+
+/* ✨ Hover zoom */
+.product button:hover{
+  transform: scale(1.08);
+  box-shadow: 0 6px 18px rgba(255,215,0,0.9);
+}
+
+/* 👆 Click press */
+.product button:active{
+  transform: scale(0.92);
+}
+
+/* ✨ Glitter shine effect */
+.product button::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.7),
+    transparent
+  );
+  transform: skewX(-25deg);
+  animation: shineMove 3s infinite;
+}
+
+/* ✨ Shine animation */
+@keyframes shineMove{
+  0%{ left: -75%; }
+  100%{ left: 130%; }
+}
+
+/* 🌟 Soft glowing pulse */
+@keyframes goldPulse{
+  0%{ box-shadow: 0 0 8px rgba(255,215,0,0.6); }
+  50%{ box-shadow: 0 0 22px rgba(255,215,0,1); }
+  100%{ box-shadow: 0 0 8px rgba(255,215,0,0.6); }
+}
+
+.product button{
+  animation: goldPulse 2.5s infinite;
+}
+#cart{
+background:rgba(30,10,5,0.9);
+}
+
+ul{
+list-style:none;
+padding:0;
+}
+
+.payment-box{
+background:rgba(90,40,20,0.9);
+padding:20px;
+margin-top:20px;
+border-radius:10px;
+}
+
+.qr{
+width:200px;
+margin-top:15px;
+display:none;
+}
+
+form input{
+display:block;
+margin:15px auto;
+padding:10px;
+width:250px;
+border-radius:5px;
+border:none;
+}
+
+#contact a{
+color: gold;
+font-weight: bold;
+text-decoration: none;
+}
+
+footer{
+background:#1a0a05;
+padding:20px;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Melt & Munch 🍫</h1>
+<p>Homemade | Freshly Baked | Made with Love</p>
+</header>
+
+<nav>
+<a href="#about">About</a>
+<a href="#items">Items</a>
+<a href="#cart">Cart</a>
+<a href="#payment">Payment</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+<h2>About the Shop</h2>
+<p>
+Melt & Munch is a homemade bakery offering brownies, cupcakes,
+mousse cups and dessert boxes. We provide both Online and Offline payment methods.
+</p>
+
+<p><strong>📍 Address:</strong> 21, Sweet Street, Anna Nagar, Chennai</p>
+<p><strong>📸 Instagram:</strong> @melt_ndmunch</p>
+</section>
+
+<section id="items">
+<h2>Our Menu</h2>
+
+<div class="product">
+<img src="https://www.eatingwell.com/thmb/QJjDs3Xu4y0Y65CW03vISzVy0Jk=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/classic-fudge-walnut-brownies-x-fdb8148084484e9f97694ddaabd82879.jpg">
+<h3>Classic Fudgy Brownie(1pc)</h3>
+<p>₹99</p>
+Qty: <input type="number" id="q1" min="1" value="1">
+<button onclick="addToCart('Classic Fudgy Brownie',99,'q1')">Purchase</button>
+</div>
+
+<div class="product">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6rtekKu27OM68nufqHGEsq8vUZbT5uZjFfA&s">
+<h3>Walnut Brownie(1pc)</h3>
+<p>₹109</p>
+Qty: <input type="number" id="q2" min="1" value="1">
+<button onclick="addToCart('Walnut Brownie',109,'q2')">Purchase</button>
+</div>
+
+<div class="product">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkssVAD5cbqB1aXs43pRPNH9NS3-R3czROZw&s">
+<h3>Brownie Bites Box(10pcs)</h3>
+<p>₹179</p>
+Qty: <input type="number" id="q3" min="1" value="1">
+<button onclick="addToCart('Brownie Bites Box',179,'q3')">Purchase</button>
+</div>
+
+<div class="product">
+<img src="https://dorothy-lane-market.s3.us-east-2.amazonaws.com/shop/items/killer-brownie-tray---assorted-4-of-6_450x450.JPEG">
+<h3> Assorted Brownie Box(6pcs)</h3>
+<p>₹499</p>
+Qty: <input type="number" id="q4" min="1" value="1">
+<button onclick="addToCart('Assorted Brownie Box',499,'q4')">Purchase</button>
+</div>
+</section>
+
+<section id="items">
+<h2>New Arrival</h2>
+
+<div class="product">
+<img src="https://www.onesarcasticbaker.com/wp-content/uploads/2020/06/Oreo-Cupcakes-webfile-3.jpg">
+<h3> Oreo Chocolate Cup(1pc)</h3>
+<p>₹99</p>
+Qty: <input type="number" id="q5" min="1" value="1">
+<button onclick="addToCart('Oreo Chocolate Cup',99,'q5')">Purchase</button>
+</div>
+
+<div class="product">
+<img src="https://images.herzindagi.info/image/2019/Sep/main-ladoo-recipes.jpg">
+<h3> Chocolate Laddu(Box of 6)</h3>
+<p>₹199</p>
+Qty: <input type="number" id="q6" min="1" value="1">
+<button onclick="addToCart('Chocolate Laddu',199,'q6')">Purchase</button>
+</div>
+
+<div class="product">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvsQ2qbuc6uG5lFJCi4v-xEPA5s-F8rqWJSg&s">
+<h3> Custard Fruit Cup(1pc)</h3>
+<p>₹99</p>
+Qty: <input type="number" id="q7" min="1" value="1">
+<button onclick="addToCart('Custard Fruit Cup',99,'q7')">Purchase</button>
+</div>
+
+<div class="product">
+<img src="https://images.squarespace-cdn.com/content/v1/5d01714a3ce0db0001ae3d37/1659497137963-C4WE4HQDD4PZ2FIL99TP/IMG_2704.JPG">
+<h3> Choco Brownie Pops(1pc)</h3>
+<p>₹30</p>
+Qty: <input type="number" id="q8" min="1" value="1">
+<button onclick="addToCart('Choco Brownie Pops',30,'q8')">Purchase</button>
+</div>
+
+<section id="items">
+<h2>Mini Melts</h2>
+
+<div class="product">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUKwSu5eJm5iHTvL-aCMGbIJAsCSnLIFSI7g&s">
+<h3> Mini Cup Cake(plain)</h3>
+<p>₹30</p>
+Qty: <input type="number" id="q9" min="1" value="1">
+<button onclick="addToCart('Mini Cup Cake Plain',30,'q9')">Purchase</button>
+</div>
+
+<div class="product">
+<img src="https://thecookiedoughdiaries.com/wp-content/uploads/2023/10/mini-chocolate-cupcakes-featured.jpg">
+<h3> Mini Cup Cake (choco)</h3>
+<p>₹40</p>
+Qty: <input type="number" id="q10" min="1" value="1">
+<button onclick="addToCart('Mini Cup Cake choco',40,'q10')">Purchase</button>
+</div>
+
+<div class="product">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQk56I08cLGe8i8lr91732CrQ6j6zcR0_hPlQ&s">
+<h3> Mini Chocolate Mousse (1 cup)</h3>
+<p>₹70</p>
+Qty: <input type="number" id="q11" min="1" value="1">
+<button onclick="addToCart('Mini Chocolate Mousse',70,'q11')">Purchase</button>
+</div>
+
+
+<div class="product">
+<img src="https://dessertsonadime.com/wp-content/uploads/2024/06/Brownie-Bites_-9-ezgif.com-webp-to-jpg-converter.jpg">
+<h3> Mini Brownie Cup (1 pc)</h3>
+<p>₹49</p>
+Qty: <input type="number" id="q12" min="1" value="1">
+<button onclick="addToCart('Mini Brownie Cup',49,'q12')">Purchase</button>
+</div>
+
+
+<section id="cart">
+<h2>Your Purchase 🛒</h2>
+<ul id="cartItems"></ul>
+<h3>Total: ₹<span id="total">0</span></h3>
+</section>
+
+<section id="payment">
+<h2>Payment Method💰💸💵</h2>
+
+<div class="payment-box">
+<center>
+<button onclick="showQR()">Online Payment (Scan QR)</button>
+</center>
+<button onclick="showCashOnDelivery()">CashOnDelivery</button>
+
+<br>
+<img src="qr.jpeg" width="200" class="qr" id="qrCode"><div id="cashondeliveryInfo" style="display:none; margin-top:15px;">
+
+<p>Please visit our shop or contact:</p>
+<p>📞 +91 8838487901</p>
+<p>📍 Anna Nagar, Chennai</p>
+</div>
+
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<form onsubmit="submitForm(event)">
+  <input type="text" id="custName" placeholder="Customer Name" required>
+  <input type="tel" id="custPhone" placeholder="Phone Number" required>
+  <input type="email" id="custEmail" placeholder="Email" required>
+  <button type="submit">Submit</button>
+</form>
+
+<div class="col-md-4">
+<h5>📍 Address</h5>
+<p>21, Sweet Street, Anna Nagar, Chennai</p>
+<a href="https://www.google.com/maps?q=Anna+Nagar+Chennai" target="_blank" class="btn btn-success">View Location</a>
+</div>
+
+<div class="col-md-4">
+<h5>📞 Phone</h5>
+<p>+91 8838487901</p>
+<a href="https://wa.me/918838487901" class="btn btn-success">Chat on WhatsApp</a>
+</div>
+
+
+
+</section>
+
+<footer>
+© 2026 Melt & Munch | Sweet Moments Daily 🍰
+<!-- ===== Added Professional Footer ===== -->
+
+<div class="extra-footer">
+
+<div class="extra-footer-container">
+
+<div class="extra-footer-column">
+<h3>Melt & Munch</h3>
+<ul>
+<li><a href="#contact">Contact Us</a></li>
+<li><a href="#about">About Us</a></li>
+<li><a href="#">Become Franchise</a></li>
+<li><a href="#">Become Vendor</a></li>
+</ul>
+</div>
+
+<div class="extra-footer-column">
+<h3>Our Products</h3>
+<ul>
+<li><a href="#items">Cakes</a></li>
+<li><a href="#items">Pastries</a></li>
+<li><a href="#items">Dessert Boxes</a></li>
+<li><a href="#items">Chocolates</a></li>
+</ul>
+</div>
+
+<div class="extra-footer-column">
+<h3>More Info</h3>
+<ul>
+<li><a href="#">Download E-brochure</a></li>
+<li><a href="#">Recognition & Awards</a></li>
+<li><a href="#">Cake Studios</a></li>
+<li><a href="#">Our Factories</a></li>
+</ul>
+</div>
+
+<div class="extra-footer-column">
+<h3>Policies</h3>
+<ul>
+<li><a href="#">Refund Policy</a></li>
+<li><a href="#">Privacy Policy</a></li>
+<li><a href="#">Terms & Conditions</a></li>
+</ul>
+</div>
+
+</div>
+
+<div class="extra-footer-social">
+<h3>Connect with us</h3>
+
+<a href="#">Instagram</a>
+</div>
+
+<div class="extra-footer-bottom">
+<p>Copyright © 2026 Melt & Munch. All rights reserved</p>
+<p>Designed & Developed by Melt & Munch Team</p>
+</div>
+
+</div>
+</footer>
+
+
+<script>
+
+let total = 0;
+let cartData = [];
+
+function addToCart(name, price, id){
+  let qtyInput = document.getElementById(id);
+  if (!qtyInput) {
+    console.error("Qty input not found:", id);
+    return;
+  }
+
+  let qty = parseInt(qtyInput.value);
+  let itemTotal = price * qty;
+
+  cartData.push({
+    name: name,
+    qty: qty,
+    price: price,
+    total: itemTotal
+  });
+
+  let li = document.createElement("li");
+  li.innerHTML = name + " x " + qty + " = ₹" + itemTotal +
+    " <button onclick='removeItem(this," + itemTotal + ")'>Delete</button>";
+
+  document.getElementById("cartItems").appendChild(li);
+
+  total += itemTotal;
+  document.getElementById("total").textContent = total;
+}
+
+function removeItem(btn, amount){
+  btn.parentElement.remove();
+  total -= amount;
+  document.getElementById("total").textContent = total;
+}
+
+function showQR(){
+  document.getElementById("qrCode").style.display = "block";
+  document.getElementById("cashondeliveryInfo").style.display = "none";
+}
+
+function showCashOnDelivery(){
+  document.getElementById("cashondeliveryInfo").style.display = "block";
+  document.getElementById("qrCode").style.display = "none";
+}
+
+function submitForm(e){
+  e.preventDefault();
+
+  let name = document.getElementById("custName").value;
+  let phone = document.getElementById("custPhone").value;
+  let email = document.getElementById("custEmail").value;
+
+  let orderText = "";
+  cartData.forEach(item => {
+    orderText += `${item.name} x ${item.qty} = ₹${item.total}%0A`;
+  });
+
+  let msg =
+    `🧁 New Order%0A%0A` +
+    `👤 Name: ${name}%0A` +
+    `📞 Phone: ${phone}%0A` +
+    `📧 Email: ${email}%0A%0A` +
+    `🛒 Items:%0A${orderText}%0A` +
+    `💰 Total: ₹${total}`;
+
+  window.open(`https://wa.me/918838487901?text=${msg}`);
+}
+</script>
+
+</body>
+</html>
